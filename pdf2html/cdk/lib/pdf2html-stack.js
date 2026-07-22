@@ -1,4 +1,4 @@
-const { Stack, Duration, CfnOutput, CfnParameter, RemovalPolicy } = require('aws-cdk-lib');
+const { Stack, Size, Duration, CfnOutput, CfnParameter, RemovalPolicy } = require('aws-cdk-lib');
 const s3 = require('aws-cdk-lib/aws-s3');
 const lambda = require('aws-cdk-lib/aws-lambda');
 const ecr = require('aws-cdk-lib/aws-ecr');
@@ -61,10 +61,12 @@ class Pdf2HtmlStack extends Stack {
         'bedrock:InvokeModelWithResponseStream',
       ],
       resources: [
-        `arn:aws:bedrock:${this.region}::foundation-model/us.amazon.nova-lite-v1:0`,
-        `arn:aws:bedrock:${this.region}::foundation-model/amazon.nova-lite-v1:0`,
-        `arn:aws:bedrock:${this.region}::foundation-model/us.amazon.nova-pro-v1:0`,
-        `arn:aws:bedrock:${this.region}::foundation-model/amazon.nova-pro-v1:0`,
+        `arn:aws:bedrock:*::foundation-model/us.amazon.nova-lite-v1:0`,
+        `arn:aws:bedrock:*::foundation-model/amazon.nova-lite-v1:0`,
+        `arn:aws:bedrock:*::foundation-model/us.amazon.nova-pro-v1:0`,
+        `arn:aws:bedrock:*::foundation-model/amazon.nova-pro-v1:0`,
+        `arn:aws:bedrock:us-east-1:${this.account}:inference-profile/us.amazon.nova-lite-v1:0`,
+       `arn:aws:bedrock:us-east-1:${this.account}:inference-profile/us.amazon.nova-pro-v1:0`
       ],
     }));
     
@@ -114,6 +116,7 @@ class Pdf2HtmlStack extends Stack {
       role: lambdaRole,
       timeout: Duration.minutes(15),
       memorySize: 1024,
+      ephemeralStorageSize: Size.mebibytes(10240),
       environment: {
         BDA_PROJECT_ARN: bdaProjectArn.valueAsString,
         BDA_S3_BUCKET: bucketName.valueAsString,
