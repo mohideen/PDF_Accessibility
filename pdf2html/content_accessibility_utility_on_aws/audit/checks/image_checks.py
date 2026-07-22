@@ -71,6 +71,10 @@ class AltTextCheck(AccessibilityCheck):
                     "picture",
                     "graphic",
                     "icon",
+                    "chart",
+                    "graph",
+                    "img",
+                    "pic",
                 ]:
                     self.add_issue(
                         "generic-alt-text",
