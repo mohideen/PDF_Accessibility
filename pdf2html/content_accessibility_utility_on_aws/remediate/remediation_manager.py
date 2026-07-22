@@ -98,7 +98,7 @@ class RemediationManager:
         if not self.options.get("disable_ai", False):
             try:
                 model_id = self.options.get(
-                    "model_id", "us.amazon.nova-lite-v1:0"
+                    "model_id", "us.amazon.nova-pro-v1:0"
                 )
                 profile = self.options.get("profile")
                 self.bedrock_client = BedrockClient(model_id=model_id, profile=profile)
@@ -129,6 +129,9 @@ class RemediationManager:
             "missing_alt_text": remediate_missing_alt_text,
             "empty_alt_text": remediate_empty_alt_text,
             "generic_alt_text": remediate_generic_alt_text,
+            "missing-figure-caption": remediate_missing_alt_text,
+            "empty-figure-caption": remediate_empty_alt_text,
+            "generic-figure-caption": remediate_generic_alt_text,
             "generic-alt-text": remediate_generic_alt_text,  # Alternative hyphenated format
             "long_alt_text": remediate_long_alt_text,
             # Table remediation strategies
