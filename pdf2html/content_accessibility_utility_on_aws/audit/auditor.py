@@ -8,6 +8,7 @@ This module provides functionality for auditing
 HTML content against WCAG 2.1 accessibility standards.
 """
 
+import logging
 import os
 import re
 from typing import Dict, List, Any, Optional
@@ -43,7 +44,7 @@ from content_accessibility_utility_on_aws.audit.standards import (
 )
 
 # Set up module-level logger
-logger = setup_logger(__name__)
+logger = setup_logger(__name__, logging.DEBUG)
 
 
 class AccessibilityAuditor:

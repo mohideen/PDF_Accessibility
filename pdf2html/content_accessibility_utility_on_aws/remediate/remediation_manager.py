@@ -69,9 +69,10 @@ from content_accessibility_utility_on_aws.remediate.remediation_strategies.form_
 from content_accessibility_utility_on_aws.remediate.remediation_strategies.figure_remediation import (
     remediate_improper_figure_structure,
 )
+import logging;
 
 # Set up module-level logger
-logger = setup_logger(__name__)
+logger = setup_logger(__name__, logging.DEBUG)
 
 
 class RemediationManager:
